@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Baza danych (dane robocze)
+*.db
+
+# VS Code
+.vscode/

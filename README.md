@@ -9,5 +9,11 @@ Aplikacja desktopowa w Pythonie (Tkinter + SQLite).
 - [Tomasz Graczak] – interfejs użytkownika, dokumentacja
 
 ## Struktura repozytorium
+- `main.py` – uruchomienie aplikacji
+- `src/` – kod źródłowy (config, models, database, repositories, services, ui)
+- `tests/` – testy
 - `docs/` – dokumentacja i diagramy
-- `src/` – kod źródłowy aplikacji (od kamienia milowego 2)
+
+## Uruchomienie
+Wymagany Python 3.13, żadne dodatkowe pakiety nie są potrzebne.
+Z katalogu głównego projektu: `python main.py`
