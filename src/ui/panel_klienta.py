@@ -2,6 +2,8 @@
 from tkinter import ttk
 
 from src.ui.ekran_stanowisk import EkranStanowisk
+from src.ui.ekran_moje_rezerwacje import EkranMoichRezerwacji
+from src.ui.ekran_rezerwacji import EkranRezerwacji
 from src.ui.okna_klienta import OknoLogowania, OknoZmianyHasla
 
 
@@ -25,6 +27,12 @@ class PanelKlienta(ttk.Frame):
         self.zakladki.pack(fill="both", expand=True)
         self.zakladki.bind("<<NotebookTabChanged>>", lambda zdarzenie: self._odswiez_ekrany())
         self.zakladki.add(EkranStanowisk(self.zakladki, rezerwacja_service), text="Stanowiska")
+        ekran_rezerwacji = EkranRezerwacji(self.zakladki, rezerwacja_service, self.aktualny_klient)
+        ekran_moje = EkranMoichRezerwacji(self.zakladki, rezerwacja_service, self.aktualny_klient)
+        self.zakladki.add(ekran_rezerwacji, text="Nowa rezerwacja")
+        self.zakladki.add(ekran_moje, text="Moje rezerwacje")
+        self.ekrany_do_odswiezenia += [ekran_rezerwacji, ekran_moje]
+
 
     def aktualny_klient(self):
         """Zwraca zalogowanego klienta albo None. Używają tego ekrany klienta."""
