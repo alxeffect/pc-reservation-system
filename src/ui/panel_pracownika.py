@@ -4,6 +4,8 @@ from tkinter import messagebox, ttk
 
 from src.ui.ekran_pracownik_cennik import EkranCennika
 from src.ui.ekran_pracownik_stanowiska import EkranStanowiskPracownika
+from src.ui.ekran_pracownik_klienci import EkranKlientowPracownika
+from src.ui.ekran_pracownik_rezerwacje import EkranRezerwacjiPracownika
 
 
 class PanelPracownika(ttk.Frame):
@@ -58,6 +60,13 @@ class PanelPracownika(ttk.Frame):
         self._dodaj_ekran(EkranStanowiskPracownika(self.zakladki, self.pracownik_service),
                           "Stanowiska")
         self._dodaj_ekran(EkranCennika(self.zakladki, self.pracownik_service), "Cennik")
+        self._dodaj_ekran(
+            EkranRezerwacjiPracownika(self.zakladki, self.pracownik_service,
+                                      self.rezerwacja_service, self.klient_service),
+            "Rezerwacje")
+        self._dodaj_ekran(EkranKlientowPracownika(self.zakladki, self.klient_service),
+                          "Klienci")
+
 
     def _dodaj_ekran(self, ekran, tytul):
         self.zakladki.add(ekran, text=tytul)
